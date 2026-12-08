@@ -1,13 +1,31 @@
 # MiniLoop
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+A small, friendly social feed for short updates and kind conversations. MiniLoop lets visitors share a text post, see the newest community posts, like posts, and leave replies. The timeline refreshes new activity in real time over Server-Sent Events.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Built with
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+React, TypeScript, Vite, Express, tRPC starter infrastructure, Drizzle ORM, and the project's managed MySQL database.
+
+## Local development
+
+The Webdev workspace supplies the project environment, including `DATABASE_URL` for the managed database. Start the full-stack app with:
+
+```sh
+pnpm dev
+```
+
+Generate and apply additive database migrations after changing `drizzle/schema.ts` with:
+
+```sh
+pnpm exec drizzle-kit generate
+pnpm db:migrate
+```
+
+Run checks and a production build with `pnpm check` and `pnpm build`.
+
+## Data and privacy
+
+The feed is a shared community timeline. Posts, likes, and comments are stored in the project's database and are visible to anyone who can access the published site. An empty feed is initialized with three clearly sample welcome posts. Visitors do not need an account: MiniLoop assigns a browser-scoped visitor ID and stores a chosen display name in local browser storage. This is a lightweight community prototype, not verified identity or private messaging.
 
 `server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
 
